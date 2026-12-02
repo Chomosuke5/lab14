@@ -3,6 +3,8 @@ using Lab11_Zarate_Frodo.Infrastructure.Configuration;
 using Lab11_Zarate_Frodo.Api.Services;
 using Hangfire;
 using Hangfire.PostgreSql;
+using Lab11_Zarate_Frodo.Infrastructure.Context;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +32,13 @@ builder.Services.AddMediatR(cfg =>
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
+
+// Preparar las tablas de esta práctica en una base de datos vacía.
+using (var scope = app.Services.CreateScope())
+{
+    await scope.ServiceProvider.GetRequiredService<TicketeraContext>()
+        .Database.EnsureCreatedAsync();
+}
 
 var recurringJobManager = app.Services.GetRequiredService<IRecurringJobManager>();
 recurringJobManager.AddOrUpdate<NotificationService>(
