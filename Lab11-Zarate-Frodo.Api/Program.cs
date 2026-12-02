@@ -50,12 +50,9 @@ recurringJobManager.AddOrUpdate<TicketReportService>(
     service => service.GenerateDailyReport(),
     Cron.Daily);
 
-// Habilitar Swagger durante el desarrollo
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Documentación interactiva del laboratorio, también disponible en Render.
+app.UseSwagger();
+app.UseSwaggerUI();
 
 // Middleware para dashboard de Hangfire
 app.UseHangfireDashboard("/hangfire");
@@ -64,6 +61,8 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+app.MapGet("/", () => Results.Redirect("/swagger/index.html"))
+    .ExcludeFromDescription();
 app.MapControllers();
 
 app.Run();
