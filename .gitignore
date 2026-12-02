@@ -1,0 +1,18 @@
+
+# Archivos generados por .NET
+**/bin/
+**/obj/
+
+# Configuración local de Rider
+.idea/
+
+# Archivos del sistema macOS
+.DS_Store
+
+# Archivos temporales
+*.user
+*.suo
+*.tmp
+
+# Credenciales locales; nunca se publican
+**/appsettings.Local.json

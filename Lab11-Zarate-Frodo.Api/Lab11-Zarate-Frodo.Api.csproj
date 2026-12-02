@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>Lab11_Zarate_Frodo.Api</RootNamespace>
+      <UserSecretsId>87828f0f-00a7-4786-890f-a027ddfab685</UserSecretsId>
+  </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Hangfire" Version="1.8.25" />
+        <PackageReference Include="Hangfire.AspNetCore" Version="1.8.25" />
+        <PackageReference Include="Hangfire.PostgreSql" Version="1.21.1" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Lab11-Zarate-Frodo.Application\Lab11-Zarate-Frodo.Application.csproj" />
+      <ProjectReference Include="..\Lab11-Zarate-Frodo.Infrastructure\Lab11-Zarate-Frodo.Infrastructure.csproj" />
+    </ItemGroup>
+
+</Project>

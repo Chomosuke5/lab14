@@ -1,0 +1,6 @@
+@Lab11_Zarate_Frodo.Api_HostAddress = http://localhost:5239
+
+GET {{Lab11_Zarate_Frodo.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
