@@ -1,0 +1,38 @@
+name: Build and Publish .NET Application
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore Lab11-Zarate-Frodo.sln
+
+      - name: Build application
+        run: dotnet build Lab11-Zarate-Frodo.sln --configuration Release --no-restore
+
+      - name: Publish API
+        run: dotnet publish Lab11-Zarate-Frodo.Api/Lab11-Zarate-Frodo.Api.csproj --configuration Release --no-restore --output ./published
+
+      - name: Save published application
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab14-api
+          path: ./published
+          if-no-files-found: error

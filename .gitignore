@@ -16,3 +16,4 @@
 
 # Credenciales locales; nunca se publican
 **/appsettings.Local.json
+published/
